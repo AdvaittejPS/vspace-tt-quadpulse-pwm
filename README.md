@@ -1,6 +1,22 @@
 # QuadPulse — 4-Channel Servo/Motor PWM ASIC
-
+Author: Sarvesh S | Reg: 24BVD0092 | VIT Vellore
 [![gds](../../actions/workflows/gds.yaml/badge.svg)](../../actions/workflows/gds.yaml) [![docs](../../actions/workflows/docs.yaml/badge.svg)](../../actions/workflows/docs.yaml) [![test](../../actions/workflows/test.yaml/badge.svg)](../../actions/workflows/test.yaml) [![fpga](../../actions/workflows/fpga.yaml/badge.svg)](../../actions/workflows/fpga.yaml)
+
+What this design does
+Generates 4 independent, jitter-free PWM signals for servo and DC motor control. Eliminates software timing jitter by implementing PWM entirely in silicon - no CPU involvement after configuration.
+
+Key features
+4 independent PWM channels (50Hz / 1kHz / 10kHz / 20kHz)
+8-bit duty cycle resolution (256 steps) via phase accumulator
+3-wire SPI interface for runtime duty cycle updates
+Hardware emergency stop (combinational, instant response)
+2-stage CDC synchronisers on all async SPI signals
+~537 gates / 1000 gate budget (54%)
+Research context
+Hardware backbone for autonomous robotic swarm research targeting ISRO Bharatiya Antariksh Station (BAS). Presented at SMOPS-2026 (accepted ISRO/ASI/IAA/IN-SPACe).
+
+Tests
+8 cocotb golden vector tests: reset, SPI load, emergency stop, channel independence, boundary values, SPI abort, frequency switching, simultaneous 4-channel measurement.
 
 **A dedicated silicon PWM generator for deterministic robotic motor control.**  
 **Platform:** Tiny Tapeout (sky130A, 1×1 tile) · **Author:** Sarvesh S (VIT Vellore, 24BVD0092),Pradeep P (24BVD0218)
