@@ -35,7 +35,7 @@ Observe PWM outputs on uo_out[3:0]. Connect an LED through a 470 ohm resistor to
 to see duty cycle as brightness without an oscilloscope. Set ui_in[0]=1 to trigger
 emergency stop (all outputs go to 0 immediately, uo_out[4] goes HIGH).
 
-Run the cocotb simulation test suite with `cd test && make`.
+Run the cocotb simulation test suite with `cd test && make`
 
 ## External hardware
 
